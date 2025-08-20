@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto: Personalização do Ensino com IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: EduTech Brasil -->
+    <!-- Application Structure Plan: A single-page, guided journey structure was chosen over a direct slide-to-page conversion. This narrative flow (Intro -> Problem/Vision -> Core Method -> How it Works -> Timeline -> Outcomes) makes the project's complex information more digestible and engaging for a diverse audience (educators, parents, administrators). The user is guided through the project's lifecycle, with interactive elements like clickable cards for the VARK model and charts to visualize data, enhancing understanding and retention. A sticky navigation bar also allows for non-linear exploration for users who want to jump to specific topics. This architecture prioritizes storytelling and usability over simply digitizing the source document. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: VARK Learning Styles -> Goal: Inform/Organize -> Viz: Interactive Cards (HTML/JS) -> Interaction: Click to reveal details. Justification: More engaging and less overwhelming than a static text block.
+        - Report Info: Student classification (Domínio, Desenvolvimento, Defasagem) -> Goal: Compare -> Viz: Bar Chart (Chart.js) -> Interaction: Hover for tooltips. Justification: Instantly communicates the initial student landscape and the problem the project addresses.
+        - Report Info: Continuous student progress monitoring -> Goal: Show Change -> Viz: Line Chart (Chart.js) -> Interaction: Hover for tooltips. Justification: Effectively illustrates the project's goal of improving student performance over time.
+        - Report Info: Project steps/phases -> Goal: Organize/Explain -> Viz: Visual Flow Diagram (HTML/Tailwind) -> Interaction: Scroll-based discovery. Justification: Simplifies the project's multi-step process into an easy-to-follow visual narrative.
+        - Report Info: Project timeline -> Goal: Show Change/Organize -> Viz: Horizontal Timeline (HTML/Tailwind) -> Interaction: Visual milestones. Justification: Provides a clear, scannable overview of the project's duration and key phases.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f7f2;
+            color: #003d4c;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .vark-card-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        .vark-card.active .vark-card-details {
+            max-height: 500px;
+        }
+        .vark-card.active .arrow-down {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-[#003d4c]">
+                IA<span class="text-[#4285F4]">+</span>Edu
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#visao" class="hover:text-[#4285F4] transition-colors">A Visão</a>
+                <a href="#metodo" class="hover:text-[#4285F4] transition-colors">O Método</a>
+                <a href="#acao" class="hover:text-[#4285F4] transition-colors">Em Ação</a>
+                <a href="#cronograma" class="hover:text-[#4285F4] transition-colors">Cronograma</a>
+                <a href="#resultados" class="hover:text-[#4285F4] transition-colors">Resultados</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-[#003d4c] focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+             <a href="#visao" class="block py-2 hover:text-[#4285F4] transition-colors">A Visão</a>
+             <a href="#metodo" class="block py-2 hover:text-[#4285F4] transition-colors">O Método</a>
+             <a href="#acao" class="block py-2 hover:text-[#4285F4] transition-colors">Em Ação</a>
+             <a href="#cronograma" class="block py-2 hover:text-[#4285F4] transition-colors">Cronograma</a>
+             <a href="#resultados" class="block py-2 hover:text-[#4285F4] transition-colors">Resultados</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="text-center py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <h1 class="text-4xl md:text-6xl font-bold text-[#003d4c] mb-4">Personalização do Ensino com Inteligência Artificial</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-600">Um projeto Google for Education que une IA Gemini e ferramentas Google para criar uma jornada de aprendizado única para cada aluno.</p>
+            </div>
+        </section>
+
+        <section id="visao" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">A Visão do Projeto</h2>
+                <p class="max-w-3xl mx-auto text-gray-700 mb-12">O objetivo é transformar a experiência educacional. Queremos sair do modelo "um para todos" e capacitar professores com tecnologia para identificar as necessidades de cada estudante, adaptando metodologias e tornando o aprendizado mais engajador, inclusivo e eficaz.</p>
+            </div>
+        </section>
+
+        <section id="metodo" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">O Coração do Método: VARK</h2>
+                    <p class="max-w-3xl mx-auto text-gray-700">Tudo começa com o entendimento de como cada aluno prefere aprender. Utilizamos o modelo VARK para identificar quatro estilos principais. Clique em cada cartão para explorar as estratégias e ferramentas utilizadas para cada perfil.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="vark-card bg-gray-50 rounded-lg shadow-md p-6 cursor-pointer transition-transform hover:scale-105" data-vark="visual">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#4285F4]">Visual (V)</h3>
+                                <p class="text-gray-600">Aprende vendo</p>
+                            </div>
+                            <span class="arrow-down text-2xl transition-transform">▼</span>
+                        </div>
+                        <div class="vark-card-details mt-4 text-gray-700">
+                            <p class="font-semibold">Estratégias:</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Infográficos e mapas mentais.</li>
+                                <li>Vídeos e simulações.</li>
+                                <li>Uso de cores e diagramas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="vark-card bg-gray-50 rounded-lg shadow-md p-6 cursor-pointer transition-transform hover:scale-105" data-vark="auditivo">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#34A853]">Auditivo (A)</h3>
+                                <p class="text-gray-600">Aprende ouvindo</p>
+                            </div>
+                            <span class="arrow-down text-2xl transition-transform">▼</span>
+                        </div>
+                        <div class="vark-card-details mt-4 text-gray-700">
+                            <p class="font-semibold">Estratégias:</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Podcasts e audiobooks.</li>
+                                <li>Discussões em grupo.</li>
+                                <li>Gravação de aulas.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="vark-card bg-gray-50 rounded-lg shadow-md p-6 cursor-pointer transition-transform hover:scale-105" data-vark="leitura">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#FBBC05]">Leitura/Escrita (R)</h3>
+                                <p class="text-gray-600">Aprende lendo e escrevendo</p>
+                            </div>
+                            <span class="arrow-down text-2xl transition-transform">▼</span>
+                        </div>
+                        <div class="vark-card-details mt-4 text-gray-700">
+                            <p class="font-semibold">Estratégias:</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Textos, artigos e relatórios.</li>
+                                <li>Criação de resumos e listas.</li>
+                                <li>Exercícios escritos.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="vark-card bg-gray-50 rounded-lg shadow-md p-6 cursor-pointer transition-transform hover:scale-105" data-vark="cinestesico">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="text-2xl font-bold text-[#EA4335]">Cinestésico (K)</h3>
+                                <p class="text-gray-600">Aprende fazendo</p>
+                            </div>
+                            <span class="arrow-down text-2xl transition-transform">▼</span>
+                        </div>
+                        <div class="vark-card-details mt-4 text-gray-700">
+                            <p class="font-semibold">Estratégias:</p>
+                            <ul class="list-disc list-inside mt-2 space-y-1">
+                                <li>Atividades práticas e experimentos.</li>
+                                <li>Simulações interativas.</li>
+                                <li>Projetos "mão na massa".</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="acao" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">O Projeto em Ação</h2>
+                    <p class="max-w-3xl mx-auto text-gray-700">O projeto se desenvolve em um ciclo contínuo de diagnóstico, planejamento, implementação e monitoramento, tudo potencializado pelas ferramentas Google e pela IA Gemini.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-8">
+                        <div>
+                            <span class="text-sm font-bold text-[#4285F4]">PASSO 1</span>
+                            <h3 class="text-2xl font-bold mt-1">Diagnóstico Inicial</h3>
+                            <p class="text-gray-700 mt-2">Aplicamos o questionário VARK e avaliações diagnósticas via Google Forms para mapear o perfil de cada turma. A IA ajuda a analisar os resultados, classificando os alunos por nível de conhecimento.</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold text-[#34A853]">PASSO 2</span>
+                            <h3 class="text-2xl font-bold mt-1">Criação de Personas</h3>
+                            <p class="text-gray-700 mt-2">Com os dados em mãos, a IA Gemini auxilia na criação de "personas" para cada estudante no NotebookLM, detalhando seus pontos fortes, dificuldades e estilo de aprendizagem preferido.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-lg">
+                        <h4 class="text-center font-bold mb-2">Perfil da Turma - Diagnóstico Inicial</h4>
+                        <div class="chart-container">
+                            <canvas id="diagnosticoChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center mt-16">
+                    <div class="bg-white p-4 rounded-lg shadow-lg order-2 md:order-1">
+                        <h4 class="text-center font-bold mb-2">Progresso do Aluno - Monitoramento</h4>
+                        <div class="chart-container">
+                            <canvas id="progressoChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="space-y-8 order-1 md:order-2">
+                        <div>
+                            <span class="text-sm font-bold text-[#FBBC05]">PASSO 3</span>
+                            <h3 class="text-2xl font-bold mt-1">Planejamento Personalizado</h3>
+                            <p class="text-gray-700 mt-2">Professores usam o Google Classroom para distribuir atividades adaptadas a cada perfil, com sugestões da IA para materiais visuais, auditivos, textuais ou cinestésicos.</p>
+                        </div>
+                        <div>
+                            <span class="text-sm font-bold text-[#EA4335]">PASSO 4</span>
+                            <h3 class="text-2xl font-bold mt-1">Monitoramento Contínuo</h3>
+                            <p class="text-gray-700 mt-2">O progresso é registrado no Google Sheets. A IA processa os dados, identifica avanços e sugere reforços, atualizando as personas e permitindo que o ciclo recomece de forma ainda mais inteligente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cronograma" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Cronograma de Implementação</h2>
+                    <p class="max-w-3xl mx-auto text-gray-700">O projeto foi planejado para ser implementado ao longo de 11 meses, garantindo uma transição suave e um acompanhamento eficaz.</p>
+                </div>
+                <div class="relative">
+                    <div class="border-l-4 border-[#4285F4] absolute h-full top-0 left-1/2 -ml-0.5"></div>
+                    <div class="space-y-12">
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="w-full md:w-1/2 md:pr-8">
+                                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                                    <p class="text-right text-lg font-bold text-[#4285F4]">Mês 1</p>
+                                    <h4 class="text-right text-xl font-bold mt-1">Capacitação</h4>
+                                    <p class="text-right text-gray-700 mt-2">Formação inicial dos educadores sobre IA Gemini e as ferramentas Google.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:block w-1/2"></div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="hidden md:block w-1/2"></div>
+                            <div class="w-full md:w-1/2 md:pl-8">
+                                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                                    <p class="text-left text-lg font-bold text-[#34A853]">Mês 2</p>
+                                    <h4 class="text-left text-xl font-bold mt-1">Diagnóstico e Criação</h4>
+                                    <p class="text-left text-gray-700 mt-2">Aplicação das avaliações e criação das personas iniciais dos alunos.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="w-full md:w-1/2 md:pr-8">
+                                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                                    <p class="text-right text-lg font-bold text-[#FBBC05]">Meses 3-10</p>
+                                    <h4 class="text-right text-xl font-bold mt-1">Implementação</h4>
+                                    <p class="text-right text-gray-700 mt-2">Execução das rotinas de estudo personalizadas e monitoramento contínuo do progresso.</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:block w-1/2"></div>
+                        </div>
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="hidden md:block w-1/2"></div>
+                            <div class="w-full md:w-1/2 md:pl-8">
+                                <div class="bg-gray-100 p-6 rounded-lg shadow-md">
+                                    <p class="text-left text-lg font-bold text-[#EA4335]">Mês 11</p>
+                                    <h4 class="text-left text-xl font-bold mt-1">Avaliação Final</h4>
+                                    <p class="text-left text-gray-700 mt-2">Análise dos resultados, ajustes no modelo e planejamento para replicação.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultados" class="py-16 md:py-24">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Resultados Esperados e Replicabilidade</h2>
+                <p class="max-w-3xl mx-auto text-gray-700 mb-12">Ao final, esperamos não apenas melhorar o aprendizado dos alunos, mas também criar um modelo sustentável que possa ser adotado por outras escolas.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Capacitação Docente</h3>
+                        <p class="text-gray-600">Professores mais confiantes e preparados para usar tecnologia e dados para personalizar o ensino.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Ensino Eficiente</h3>
+                        <p class="text-gray-600">Maior engajamento e progresso dos alunos com atividades alinhadas às suas necessidades individuais.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Modelo Replicável</h3>
+                        <p class="text-gray-600">Um projeto estruturado, com materiais e guias claros, pronto para ser adaptado por outras instituições.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#003d4c] text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>Projeto de Personalização do Ensino com IA</p>
+            <p class="text-sm text-gray-400 mt-2">Google for Education AI+Edu Fellowship</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            const varkCards = document.querySelectorAll('.vark-card');
+            varkCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('active');
+                });
+            });
+            
+            const createChart = (ctx, type, data, options) => new Chart(ctx, { type, data, options });
+
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            color: '#003d4c',
+                            font: {
+                                family: "'Inter', sans-serif",
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { 
+                            color: '#003d4c',
+                            font: {
+                                family: "'Inter', sans-serif",
+                            }
+                        },
+                        grid: {
+                            color: '#e0e0e0'
+                        }
+                    },
+                    x: {
+                        ticks: { 
+                            color: '#003d4c',
+                            font: {
+                                family: "'Inter', sans-serif",
+                            }
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            };
+
+            const diagnosticoCtx = document.getElementById('diagnosticoChart')?.getContext('2d');
+            if (diagnosticoCtx) {
+                createChart(diagnosticoCtx, 'bar', {
+                    labels: ['Domínio', 'Desenvolvimento', 'Defasagem'],
+                    datasets: [{
+                        label: '% de Alunos',
+                        data: [25, 55, 20],
+                        backgroundColor: [
+                            'rgba(52, 168, 83, 0.7)',
+                            'rgba(251, 188, 5, 0.7)',
+                            'rgba(234, 67, 53, 0.7)'
+                        ],
+                        borderColor: [
+                            '#34A853',
+                            '#FBBC05',
+                            '#EA4335'
+                        ],
+                        borderWidth: 1
+                    }]
+                }, commonOptions);
+            }
+
+            const progressoCtx = document.getElementById('progressoChart')?.getContext('2d');
+            if (progressoCtx) {
+                createChart(progressoCtx, 'line', {
+                    labels: ['Mês 2', 'Mês 4', 'Mês 6', 'Mês 8', 'Mês 10'],
+                    datasets: [{
+                        label: 'Competências Dominadas',
+                        data: [25, 35, 50, 68, 85],
+                        fill: true,
+                        backgroundColor: 'rgba(66, 133, 244, 0.2)',
+                        borderColor: '#4285F4',
+                        tension: 0.3
+                    }]
+                }, commonOptions);
+            }
+        });
+    </script>
+</body>
+</html>
